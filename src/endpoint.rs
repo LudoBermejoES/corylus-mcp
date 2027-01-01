@@ -104,9 +104,9 @@ fn create_private_dir(dir: &Path) -> io::Result<()> {
     std::fs::create_dir_all(dir)
 }
 
+/// The token stays in the store: it is useless, Corylus makes another on every start.
 pub fn remove_endpoint(app_data: &Path) {
     let _ = std::fs::remove_file(endpoint_file(app_data));
-    let _ = SecretStore::for_data_dir(app_data).delete(TOKEN);
 }
 
 /// 32 random bytes, hex-encoded.

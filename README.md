@@ -27,7 +27,8 @@ MCP client ──stdio MCP──▶ corylus-mcp (bridge) ──loopback HTTP + t
 
 Corylus listens on `127.0.0.1` only, only while it is open, and only after the
 writer installed and enabled the module. Every request needs the token Corylus
-writes to `<app-data>/com.corylus.app/mcp/endpoint.json` (user-only); requests
+keeps in the macOS Keychain or the Windows Credential Manager; the port is in
+`<app-data>/com.corylus.app/mcp/endpoint.json` (user-only). Requests
 from web pages (with an `Origin` header) are refused. No secret goes into any
 MCP client's configuration.
 

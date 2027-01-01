@@ -93,6 +93,8 @@ mod os {
     fn security(args: &[&str], input: &str) -> io::Result<Output> {
         let mut child = Command::new("/usr/bin/security")
             .args(args)
+            // Another HOME, as tests have, hides the Keychain of the user.
+            .env_remove("HOME")
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
