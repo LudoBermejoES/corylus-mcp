@@ -139,7 +139,12 @@ impl Bridge {
         if let Some(c) = guard.as_ref() {
             return Ok(c.clone());
         }
-        let info = read_endpoint(&self.inner.app_data).map_err(|_| Failure::Down)?;
+        let app_data = self.inner.app_data.clone();
+        // The store of the system can wait for the user to unlock it.
+        let info = tokio::task::spawn_blocking(move || read_endpoint(&app_data))
+            .await
+            .map_err(|_| Failure::Down)?
+            .map_err(|_| Failure::Down)?;
         let conn = self.hello(&info).await?;
         *guard = Some(conn.clone());
         Ok(conn)

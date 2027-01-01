@@ -2,7 +2,7 @@ use std::path::Path;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use corylus_mcp::endpoint::{EndpointInfo, new_token, write_endpoint};
+use corylus_mcp::endpoint::{EndpointInfo, new_token, publish_endpoint, write_endpoint};
 use corylus_mcp::server::{AgentBackend, BoxFuture, Client, Notifier, ServeOptions, serve};
 use corylus_mcp::{AgentError, PROTOCOL_VERSION};
 use corylus_mcp_bridge::Bridge;
@@ -44,7 +44,7 @@ impl Corylus {
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let port = listener.local_addr().unwrap().port();
         let token = new_token();
-        write_endpoint(app_data, &EndpointInfo { port, token: token.clone(), protocol: PROTOCOL_VERSION }).unwrap();
+        publish_endpoint(app_data, &EndpointInfo { port, token: token.clone(), protocol: PROTOCOL_VERSION }).unwrap();
         let backend = Arc::new(Fake::default());
         let notifier = Notifier::new();
         let stop = CancellationToken::new();

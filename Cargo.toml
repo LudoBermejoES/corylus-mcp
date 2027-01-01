@@ -1,6 +1,6 @@
 [package]
 name = "corylus-mcp"
-version = "0.1.2"
+version = "0.1.3"
 edition = "2024"
 rust-version = "1.88"
 description = "MCP access to Corylus: tool catalog, the loopback agent API Corylus hosts, and its wire types"
@@ -18,6 +18,9 @@ dirs = "6"
 getrandom = "0.3"
 hex = "0.4"
 tracing = "0.1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security_Credentials"] }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["io-util"] }

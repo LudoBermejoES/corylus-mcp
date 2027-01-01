@@ -15,6 +15,7 @@
 pub mod catalog;
 pub mod endpoint;
 mod error;
+pub mod secret_store;
 pub mod server;
 pub mod wire;
 
